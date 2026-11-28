@@ -5,7 +5,7 @@ class LiftCenter extends NavigationPoint
 	placeable
 	native;
 
-#exec Texture Import File=Textures\liftcenter.bmp Name=S_LiftCenter Mips=Off MASKED=1
+#exec Texture Import File=Textures\liftcenter.dds Name=S_LiftCenter Mips=Off MASKED=1
 
 var() name LiftTag;
 var	 mover MyLift;

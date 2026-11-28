@@ -13,6 +13,7 @@ pass requested in `POSTAL2_UnrealScript_Math_LUT_Optimization.md`.
 | [BENCHMARK.md](BENCHMARK.md) | Methodology, measured results (host-side verification), why UE2 frame-time gains are **unverified**, and exact in-game steps to measure |
 | [COMPATIBILITY.md](COMPATIBILITY.md) | UnrealScript/UE2 toolchain constraints discovered, what could and could not be changed, and why |
 | [REMAINING_WORK.md](REMAINING_WORK.md) | Bottlenecks documented but deliberately not changed, with concrete reasons and next steps |
+| [TEXTURES.md](TEXTURES.md) | Texture-asset pass (2026-11-28): mild lossy DXT recompression of the uncompressed sources, −46 % texture bytes, per-file quality gates, `#exec` reference rewrites |
 
 ## What changed (code)
 

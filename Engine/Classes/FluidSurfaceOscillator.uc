@@ -12,7 +12,7 @@ cpptext
 	virtual void Destroy();
 }
 
-#exec Texture Import File=Textures\FluidSurfaceOscillator.bmp Name=S_FluidSurfaceOscillator Mips=Off MASKED=1
+#exec Texture Import File=Textures\FluidSurfaceOscillator.dds Name=S_FluidSurfaceOscillator Mips=Off MASKED=1
 
 // FluidSurface to oscillate
 var() edfindable FluidSurfaceInfo	FluidInfo;

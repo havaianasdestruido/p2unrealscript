@@ -5,7 +5,7 @@ class UDebugBlueLookAndFeel extends UWindowLookAndFeel;
 #exec TEXTURE IMPORT NAME=BlueActiveFrameS FILE=Textures\b_ActiveFrameS.pcx GROUP="Icons" MASKED=1 MIPS=OFF
 #exec TEXTURE IMPORT NAME=BlueInactiveFrameS FILE=Textures\b_InactiveFrameS.pcx GROUP="Icons" MASKED=1 MIPS=OFF
 
-#exec TEXTURE IMPORT NAME=BlueMisc FILE=Textures\b_Misc.bmp GROUP="Icons" MIPS=OFF
+#exec TEXTURE IMPORT NAME=BlueMisc FILE=Textures\b_Misc.dds GROUP="Icons" MIPS=OFF
 #exec TEXTURE IMPORT NAME=BlueButton FILE=Textures\b_SmallButton.pcx GROUP="Icons" MIPS=OFF
 
 #exec TEXTURE IMPORT NAME=BlueMenuArea FILE=Textures\b_MenuArea.bmp GROUP="Icons" MIPS=OFF
@@ -19,7 +19,7 @@ class UDebugBlueLookAndFeel extends UWindowLookAndFeel;
 #exec TEXTURE IMPORT NAME=BlueMenuB FILE=Textures\b_MenuB.bmp GROUP="Icons" MIPS=OFF
 #exec TEXTURE IMPORT NAME=BlueMenuBR FILE=Textures\b_MenuBR.bmp GROUP="Icons" MIPS=OFF
 #exec TEXTURE IMPORT NAME=BlueMenuHL FILE=Textures\b_MenuHL.bmp GROUP="Icons" MIPS=OFF
-#exec TEXTURE IMPORT NAME=BlueMenuHM FILE=Textures\b_MenuHM.bmp GROUP="Icons" MIPS=OFF
+#exec TEXTURE IMPORT NAME=BlueMenuHM FILE=Textures\b_MenuHM.dds GROUP="Icons" MIPS=OFF
 #exec TEXTURE IMPORT NAME=BlueMenuHR FILE=Textures\b_MenuHR.bmp GROUP="Icons" MIPS=OFF
 #exec TEXTURE IMPORT NAME=BlueMenuLine FILE=Textures\b_MenuLine.bmp GROUP="Icons" MIPS=OFF
 

@@ -8,7 +8,7 @@ class Door extends NavigationPoint
 	placeable
 	native;
 
-#exec Texture Import File=Textures\door.bmp Name=S_Door Mips=Off MASKED=1
+#exec Texture Import File=Textures\door.dds Name=S_Door Mips=Off MASKED=1
 
 var() name DoorTag;				// tag of mover associated with this node
 var	 mover MyDoor;

@@ -5,7 +5,7 @@ class Emitter extends Actor
 	native
 	placeable;
 
-#exec Texture Import File=Textures\emitter.bmp  Name=S_Emitter Mips=Off MASKED=1 
+#exec Texture Import File=Textures\emitter.dds  Name=S_Emitter Mips=Off MASKED=1 
 
 
 var()	export	editinline	array<ParticleEmitter>	Emitters;

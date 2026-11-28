@@ -4,7 +4,7 @@ class FluidSurfaceInfo extends Info
 	noexport
 	placeable;
 
-#exec Texture Import File=Textures\fluidsurface.bmp  Name=S_FluidSurfaceInfo Mips=Off MASKED=1
+#exec Texture Import File=Textures\fluidsurface.dds  Name=S_FluidSurfaceInfo Mips=Off MASKED=1
 
 var () enum EFluidGridType
 {

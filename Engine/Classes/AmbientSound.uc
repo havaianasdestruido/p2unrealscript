@@ -6,7 +6,7 @@ class AmbientSound extends Keypoint
 	hidecategories(Collision,Force,Karma,LightColor,Lighting,Shadow);
 
 // Import the sprite.
-#exec Texture Import File=Textures\speaker_blu.bmp Name=S_Ambient Mips=Off MASKED=1
+#exec Texture Import File=Textures\speaker_blu.dds Name=S_Ambient Mips=Off MASKED=1
 
 defaultproperties
 {

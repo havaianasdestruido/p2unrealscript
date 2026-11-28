@@ -6,7 +6,7 @@ class Teleporter extends SmallNavigationPoint
 	placeable
 	native;
 
-#exec Texture Import File=Textures\teleporter.bmp Name=S_Teleport Mips=Off MASKED=1
+#exec Texture Import File=Textures\teleporter.dds Name=S_Teleport Mips=Off MASKED=1
 
 //-----------------------------------------------------------------------------
 // Teleporter URL can be one of the following forms:

@@ -6,7 +6,7 @@ class InterpolationPoint extends Keypoint
 	hidecategories(Collision,Lighting,LightColor,Karma,Force,Shadow,Sound)
 	native;
 
-#exec Texture Import File=Textures\matineecamera.bmp Name=S_Interp Mips=Off MASKED=1
+#exec Texture Import File=Textures\matineecamera.dds Name=S_Interp Mips=Off MASKED=1
 #exec TEXTURE IMPORT File=Textures\InterpCamera_Tex.dds Name=InterpCamera_Tex
 #exec NEW STATICMESH File=Models\InterpCamera_SM.ASE Name=InterpCamera_SM
 

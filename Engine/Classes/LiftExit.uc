@@ -5,7 +5,7 @@ class LiftExit extends NavigationPoint
 	placeable
 	native;
 
-#exec Texture Import File=Textures\liftexit.bmp Name=S_LiftExit Mips=Off MASKED=1
+#exec Texture Import File=Textures\liftexit.dds Name=S_LiftExit Mips=Off MASKED=1
 
 var() name LiftTag;
 var	Mover MyLift;

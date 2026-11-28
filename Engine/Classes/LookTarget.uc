@@ -11,8 +11,8 @@ class LookTarget extends KeyPoint
 	native;
 
 // Sprite.
-#exec Texture Import File=Textures\lookattarget.bmp Name=S_LookTarget Mips=Off MASKED=1
-#exec Texture Import File=Textures\target.bmp Name=S_Target Mips=Off MASKED=1
+#exec Texture Import File=Textures\lookattarget.dds Name=S_LookTarget Mips=Off MASKED=1
+#exec Texture Import File=Textures\target.dds Name=S_Target Mips=Off MASKED=1
 
 defaultproperties
 {

@@ -3,7 +3,7 @@
 //=============================================================================
 
 //#exec Texture Import File=Textures\S_KBSJoint.pcx Name=S_KBSJoint Mips=Off MASKED=1
-#exec Texture Import File=Textures\KCarWheelJoint.bmp Name=S_KCarWheelJoint Mips=Off MASKED=1
+#exec Texture Import File=Textures\KCarWheelJoint.dds Name=S_KCarWheelJoint Mips=Off MASKED=1
 
 
 class KCarWheelJoint extends KConstraint

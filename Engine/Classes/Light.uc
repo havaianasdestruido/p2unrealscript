@@ -6,7 +6,7 @@ class Light extends Actor
 	placeable
 	native;
 
-#exec Texture Import File=Textures\light.bmp  Name=S_Light Mips=Off MASKED=1
+#exec Texture Import File=Textures\light.dds  Name=S_Light Mips=Off MASKED=1
 
 var (Corona)	float	MinCoronaSize;
 var (Corona)	float	MaxCoronaSize;

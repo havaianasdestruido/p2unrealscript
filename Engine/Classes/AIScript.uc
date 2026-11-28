@@ -9,7 +9,7 @@ class AIScript extends Keypoint
 	native
 	placeable;
 
-#exec Texture Import File=Textures\scriptedsequence.bmp  Name=S_AIScript Mips=Off MASKED=1
+#exec Texture Import File=Textures\scriptedsequence.dds  Name=S_AIScript Mips=Off MASKED=1
 
 var()	class<AIController> ControllerClass;// Class of AIController to spawn (AIScript only, this does nothing in ScriptedSequence or ScriptedTrigger)
 var		bool		bNavigate;				// if true, put an associated path in the navigation network

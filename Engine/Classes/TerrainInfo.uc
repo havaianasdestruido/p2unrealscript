@@ -4,7 +4,7 @@ class TerrainInfo extends Info
 	native
 	placeable;
 
-#exec Texture Import File=Textures\terrainzone.bmp Name=S_TerrainInfo Mips=Off MASKED=1
+#exec Texture Import File=Textures\terrainzone.dds Name=S_TerrainInfo Mips=Off MASKED=1
 #exec Texture Import File=Textures\S_WhiteCircle.pcx Name=S_WhiteCircle Mips=Off MASKED=1
 #exec Texture Import File=Textures\Bad.pcx Name=TerrainBad Mips=Off
 #exec Texture Import File=Textures\DecoPaint.pcx Name=DecoPaint Mips=Off
