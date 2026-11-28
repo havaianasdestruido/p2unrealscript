@@ -186,6 +186,14 @@ struct STrailItem
 var STrailItem			Trail[10];			// trail of player positions over time
 var STrailItem			TrailSaveHead;
 
+// Cached level MapPoints.  DrawTrailMarker used to run AllActors (a full scan
+// of every actor in the level) once per trail marker per frame while the map
+// was on screen; iterating this cache instead turns that into one scan per
+// MAPPOINT_CACHE_REFRESH seconds.  See docs/optimization/HOT_LOOPS.md.
+var array<MapPoint>		MapPointCache;		// All MapPoints in the level, in level order
+var float				MapPointCacheTime;	// Level time of the last cache rebuild
+var bool				bMapPointCacheValid;	// True once the cache has been built
+
 var Texture				DebugTex1;			// texture used to draw points (for debugging)
 var Texture				DebugTex2;			// texture used to draw points (for debugging)
 
@@ -219,6 +227,12 @@ var  bool             bEnableWidescreenStretch;
 // better results, but because the map is very distorted compared to the
 // world, using more points just results in more error.  So 2 is the right value.
 const NUM_REF_POINTS				= 2;
+
+// How long (in level seconds) to trust the cached MapPoint list before
+// rebuilding it.  MapPoints are placed in the editor and effectively static,
+// but mods can spawn/destroy them at runtime, so the cache is refreshed
+// periodically instead of scanning every actor in the level every frame.
+const MAPPOINT_CACHE_REFRESH		= 5.0;
 
 // This is the maximum difference in angles between the world and map lines
 // taht we support.  It's unlikely there would ever be more than a 90 degree
@@ -984,6 +998,35 @@ function DrawTrail(Canvas canvas)
 	}
 
 ///////////////////////////////////////////////////////////////////////////////
+// Rebuild the cached list of level MapPoints (and their 2D map positions).
+// One AllActors pass here replaces a full level scan per trail marker per
+// frame in DrawTrailMarker; each MapPoint's map position is looked up once
+// per rebuild instead of once per insertion per marker per frame.
+///////////////////////////////////////////////////////////////////////////////
+function RefreshMapPointCache()
+	{
+	local MapPoint mp;
+
+	if (ViewportOwner == None || ViewportOwner.Actor == None)
+		return;
+
+	if (MapPointCache.Length > 0)
+		MapPointCache.Remove(0, MapPointCache.Length);
+
+	// Appended in AllActors order so tie-breaking in the "closest points"
+	// selection matches the original per-frame scan exactly.
+	ForEach ViewportOwner.Actor.AllActors(class'MapPoint', mp)
+		{
+		MapPointCache[MapPointCache.Length] = mp;
+		// Cache the map point's position on the 2D map (invariant per level)
+		mp.Pos = FindMapPointPos(mp);
+		}
+
+	MapPointCacheTime = ViewportOwner.Actor.Level.TimeSeconds;
+	bMapPointCacheValid = true;
+	}
+
+///////////////////////////////////////////////////////////////////////////////
 // Draw a marker on the map.
 //
 // Each MapPoint indicates two locations: a location in the world and a
@@ -1015,9 +1058,12 @@ function DrawTrail(Canvas canvas)
 ///////////////////////////////////////////////////////////////////////////////
 function DrawTrailMarker(Canvas canvas, Vector PlayerLoc, int PlayerYaw, Actor Marker, float MarkerScale)
 	{
-	local int i, j;
+	local int i, j, k;
 	local MapPoint mp;
 	local MapPoint points[NUM_REF_POINTS];
+	local float pointdists[NUM_REF_POINTS];	// squared distances, parallel to points[]
+	local vector pointpos[NUM_REF_POINTS];	// cached 2D map positions, parallel to points[]
+	local float DistSq;
 	local float WorldLen;
 	local float WorldDeg;
 	local float MapLen;
@@ -1034,23 +1080,41 @@ function DrawTrailMarker(Canvas canvas, Vector PlayerLoc, int PlayerYaw, Actor M
 
 	if (ViewportOwner != None && ViewportOwner.Actor != None)
 		{
+		// Rebuild the MapPoint cache occasionally, instead of rescanning every
+		// actor in the level for every marker on every frame
+		if (!bMapPointCacheValid
+			|| (ViewportOwner.Actor.Level.TimeSeconds - MapPointCacheTime) >= MAPPOINT_CACHE_REFRESH)
+			RefreshMapPointCache();
+
 		// Go through all the map points and pick out the ones closest to the player
-		ForEach ViewportOwner.Actor.AllActors(class'MapPoint', mp)
+		for (k = 0; k < MapPointCache.Length; k++)
 			{
-			// Calculate distance to current map point
-			mp.Distance = Sqrt(((PlayerLoc.X - mp.Location.X) * (PlayerLoc.X - mp.Location.X)) +
-							   ((PlayerLoc.Y - mp.Location.Y) * (PlayerLoc.Y - mp.Location.Y)));
+			mp = MapPointCache[k];
+			// Skip entries that were destroyed since the cache was built
+			// (the next rebuild will prune them from the cache)
+			if (mp == None || mp.bDeleteMe)
+				continue;
+
+			// Calculate squared distance to current map point.  Only the
+			// relative ordering matters here, so the Sqrt is skipped; the
+			// ordering is identical to comparing true distances.
+			DistSq = ((PlayerLoc.X - mp.Location.X) * (PlayerLoc.X - mp.Location.X)) +
+					 ((PlayerLoc.Y - mp.Location.Y) * (PlayerLoc.Y - mp.Location.Y));
 			// Compare distance to all map points that were already added to list
 			for (i = 0; i < ArrayCount(points); i++)
 				{
-				if (points[i] == None || (points[i] != None && mp.Distance < points[i].Distance))
+				if (points[i] == None || DistSq < pointdists[i])
 					{
 					// Insert new point into the array (may drop an existing map point off the end)
 					for (j = ArrayCount(points)-1; j > i; j--)
+						{
 						points[j] = points[j-1];
+						pointdists[j] = pointdists[j-1];
+						pointpos[j] = pointpos[j-1];
+						}
 					points[i] = mp;
-					// Lookup the map point's position on the 2D map
-					points[i].Pos = FindMapPointPos(mp);
+					pointdists[i] = DistSq;
+					pointpos[i] = mp.Pos;
 					MapPointCount++;
 					break;
 					}
@@ -1058,7 +1122,7 @@ function DrawTrailMarker(Canvas canvas, Vector PlayerLoc, int PlayerYaw, Actor M
 			if (DISPLAY_DEBUG_AIDS > 0 && Marker == HeadMarker)
 				{
 				// Draw crosshair at MapPoint's position on map
-				DrawScaled(canvas, DebugTex1, points[i].Pos.X, points[i].Pos.Y, true);
+				DrawScaled(canvas, DebugTex1, pointpos[i].X, pointpos[i].Y, true);
 				// Show MapPoint in game (normally hidden)
 				mp.bHidden = false;
 				}
@@ -1074,7 +1138,7 @@ function DrawTrailMarker(Canvas canvas, Vector PlayerLoc, int PlayerYaw, Actor M
 				for (i = 0; i < ArrayCount(points); i++)
 					{
 					if (points[i] != None)
-						DrawScaled(canvas, DebugTex2, points[i].Pos.X, points[i].Pos.Y, true);
+						DrawScaled(canvas, DebugTex2, pointpos[i].X, pointpos[i].Y, true);
 					}
 				}
 
@@ -1094,8 +1158,8 @@ function DrawTrailMarker(Canvas canvas, Vector PlayerLoc, int PlayerYaw, Actor M
 
 				// Get length and angle of line from point1 to point2 on map
 				CalcLineInfo(
-					points[i].Pos.X, points[i].Pos.Y,
-					points[j].Pos.X, points[j].Pos.Y,
+					pointpos[i].X, pointpos[i].Y,
+					pointpos[j].X, pointpos[j].Y,
 					MapLen, MapDeg);
 
 				// Get length and angle of line from point1 to player in world
@@ -1122,8 +1186,8 @@ function DrawTrailMarker(Canvas canvas, Vector PlayerLoc, int PlayerYaw, Actor M
 
 				// Use adjusted player length and angle to calculate position of player
 				// relative to point1's map coordinates.
-				PlayerMapX = points[i].Pos.X + cos(PlayerDeg * DEGREES_TO_RADIANS) * PlayerLen;
-				PlayerMapY = points[i].Pos.Y + sin(PlayerDeg * DEGREES_TO_RADIANS) * PlayerLen;
+				PlayerMapX = pointpos[i].X + cos(PlayerDeg * DEGREES_TO_RADIANS) * PlayerLen;
+				PlayerMapY = pointpos[i].Y + sin(PlayerDeg * DEGREES_TO_RADIANS) * PlayerLen;
 				if (DISPLAY_DEBUG_AIDS > 0 && Marker == HeadMarker)
 					DrawScaled(canvas, DebugTex1, PlayerMapX, PlayerMapY, true);
 
