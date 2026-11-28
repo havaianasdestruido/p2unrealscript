@@ -32,7 +32,9 @@ static function vector GetOffset(rotator Dir, vector Offset) {
  * @return Percentage to be used interpolation
  */
 static function float SineEaseIn(float A, float B) {
-    return sin((A / B) * PI_OVER_TWO);
+    // FastSin: max abs error ~= 7.6e-5 (docs/optimization/LUT.md). Bounded
+    // domain (A/B in [0,1] in practice, arg in [0, Pi/2]).
+    return class'P2EMathLUT'.static.FastSin((A / B) * PI_OVER_TWO);
 }
 
 /** Returns an ease out style interpolation percent using a sine curve
@@ -41,7 +43,8 @@ static function float SineEaseIn(float A, float B) {
  * @return Percentage to be used interpolation
  */
 static function float SineEaseOut(float A, float B) {
-    return sin(THREE_PI_OVER_TWO + (PI_OVER_TWO * (A / B))) + 1;
+    // FastSin: see SineEaseIn. arg in [3*Pi/2, 2*Pi], wrapped internally.
+    return class'P2EMathLUT'.static.FastSin(THREE_PI_OVER_TWO + (PI_OVER_TWO * (A / B))) + 1;
 }
 
 /** Interpolates with ease-in (smoothly approaches B)
@@ -164,6 +167,7 @@ static function rotator GetProjectileTrajectory(vector ProjStart,
     local rotator ReturnTrajectory;
 
     local float LowerLatSpeed, HigherLatSpeed;
+    local float FullDistToTarget;
     local vector LeadTargetLocation;
 
     // If we can't hit our target simply fire as far as you can
@@ -190,6 +194,10 @@ static function rotator GetProjectileTrajectory(vector ProjStart,
     // Perform lead time prediction with the default values if we choose to
     if (bLeadTarget) {
 
+        // Hoisted: identical expression was duplicated across the arc-selection
+        // branches below; both need the full 3D start->end distance once.
+        FullDistToTarget = VSize(ProjEnd - ProjStart);
+
         LowerLatSpeed = cos(float(GetTrajectoryPitch(dx, dy, ProjSpeed,
             Gravity, true)) / 16384.0) * ProjSpeed;
 
@@ -198,10 +206,10 @@ static function rotator GetProjectileTrajectory(vector ProjStart,
 
         if (bUseHigherArc)
             LeadTargetLocation = ProjEnd + TargetVelocity *
-                (VSize(ProjEnd - ProjStart) / HigherLatSpeed);
+                (FullDistToTarget / HigherLatSpeed);
         else
             LeadTargetLocation = ProjEnd + TargetVelocity *
-                (VSize(ProjEnd - ProjStart) / LowerLatSpeed);
+                (FullDistToTarget / LowerLatSpeed);
 
         // If we can't hit our lead location simply fire straight at the
         // lead target location

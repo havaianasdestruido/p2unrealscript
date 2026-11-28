@@ -1296,6 +1296,7 @@ function DetectAttacker(FPSPawn CheckPawn, optional out byte StateChange,
 {
 	local bool bRunToLastPoint;
 	local float endrad;
+	local vector vdiff;
 
 	//log(MyPawn$" try to detect him "$CheckPawn);
 	if(!CanSeePawn(MyPawn, CheckPawn, FIND_ENEMY_CONE))
@@ -1305,7 +1306,8 @@ function DetectAttacker(FPSPawn CheckPawn, optional out byte StateChange,
 			endrad = DEFAULT_END_RADIUS;
 
 		// If we're not where we need to be, then run there
-		if(VSize(MyPawn.Location - LastAttackerPos) > endrad
+		vdiff = MyPawn.Location - LastAttackerPos;
+		if((vdiff dot vdiff) > Square(endrad)
 			&& !AlreadyThere)
 		{
 			//log(MyPawn$" not close enough");
@@ -1329,7 +1331,8 @@ function DetectAttacker(FPSPawn CheckPawn, optional out byte StateChange,
 			else if(CheckPawn.MakingMovingNoises())
 			{
 				//log(MyPawn$" he's making noise");
-				if(VSize(MyPawn.Location - CheckPawn.Location) < CAN_HEAR_RANGE)
+				vdiff = MyPawn.Location - CheckPawn.Location;
+				if((vdiff dot vdiff) < Square(CAN_HEAR_RANGE))
 				{
 					endrad = TIGHT_END_RADIUS;
 					//log(MyPawn$" i hear him!!!");
@@ -2470,6 +2473,7 @@ function SetupMoveForRunner(P2Pawn Asker)
 {
 	local vector destpoint, checkrot;
 	local int goright;
+	local vector vdiff;
 
 	if(Asker != Attacker)
 	{
@@ -2494,7 +2498,8 @@ function SetupMoveForRunner(P2Pawn Asker)
 		// check for walls
 		AdjustPointForWalls(destpoint, MyPawn.Location);
 
-		if(VSize(destpoint - MyPawn.Location) <= 2*MyPawn.CollisionRadius)
+		vdiff = destpoint - MyPawn.Location;
+		if((vdiff dot vdiff) <= Square(2*MyPawn.CollisionRadius))
 		{
 			//log(MyPawn$" go opposite instead");
 			goright = -goright;
@@ -3836,12 +3841,14 @@ function vector GetCoverFlushLocation(vector ProjStart, vector TargetLocation,
 
     ShortestDist = 3.4028e38;
 
+    // Hoisted out of the i/j grid loops: rot(0,0,0) is constant, so the
+    // identity axes never change between iterations.
+    GetAxes(rot(0,0,0), X, Y, Z);
+
     for (i=0;i<GridXSize;i++)
 	{
         for (j=0;j<GridYSize;j++)
 		{
-            GetAxes(rot(0,0,0), X, Y, Z);
-
             // First calculate an offset from our player to test for viability
             TestFlushOffset.X = GridSize * i - GridSize * (GridXSize / 2);
             TestFlushOffset.Y = GridSize * j - GridSize * (GridYSize / 2);
@@ -3912,6 +3919,7 @@ function rotator GetProjectileTrajectory(vector ProjStart, vector ProjEnd,
     local rotator ReturnTrajectory;
 
     local float LowerLatSpeed, HigherLatSpeed;
+    local float FullDistToTarget;
     local vector LeadTargetLocation;
 
     // If we can't hit our target simply fire as far as you can
@@ -3938,6 +3946,10 @@ function rotator GetProjectileTrajectory(vector ProjStart, vector ProjEnd,
     // Perform lead time prediction with the default values if we choose to
     if (bLeadTarget) {
 
+        // Hoisted: identical expression was duplicated across the arc-selection
+        // branches below; both need the full 3D start->end distance once.
+        FullDistToTarget = VSize(ProjEnd - ProjStart);
+
         LowerLatSpeed = cos(float(GetTrajectoryPitch(dx, dy, ProjSpeed,
             Gravity, true)) / 16384.0) * ProjSpeed;
 
@@ -3946,10 +3958,10 @@ function rotator GetProjectileTrajectory(vector ProjStart, vector ProjEnd,
 
         if (bUseHigherArc)
             LeadTargetLocation = ProjEnd + TargetVelocity *
-                (VSize(ProjEnd - ProjStart) / HigherLatSpeed);
+                (FullDistToTarget / HigherLatSpeed);
         else
             LeadTargetLocation = ProjEnd + TargetVelocity *
-                (VSize(ProjEnd - ProjStart) / LowerLatSpeed);
+                (FullDistToTarget / LowerLatSpeed);
 
         // If we can't hit our lead location simply fire straight at the
         // lead target location
@@ -4670,6 +4682,7 @@ function bool TooCloseWithWeapon(FPSPawn CheckMe, optional bool bAlert)
 	local int rank;
 	local float dist;
 	local P2Weapon p2weap;
+	local vector vdiff;
 
 	p2weap = P2Weapon(CheckMe.Weapon);
 
@@ -4691,7 +4704,8 @@ function bool TooCloseWithWeapon(FPSPawn CheckMe, optional bool bAlert)
 		dist = (2*CheckMe.CollisionRadius + WEAPON_BASE_DIST*rank);
 	//log(MyPawn$" dist to attacker "$VSize(CheckMe.Location - MyPawn.Location)$" bad dist "$dist);
 
-	if(VSize(CheckMe.Location - MyPawn.Location) <= dist)
+	vdiff = CheckMe.Location - MyPawn.Location;
+	if((vdiff dot vdiff) <= Square(dist))
 		return true;
 
 	return false;
@@ -4963,6 +4977,8 @@ function SetupGettingMugged(P2Pawn MuggerGuy)
 ///////////////////////////////////////////////////////////////////////////////
 function DoKickingDamage(out FPSPawn KickTarget, float KickingRadius)
 {
+	local vector vdiff;
+
 	if(Attacker != None)
 		KickTarget = Attacker;
 	if(KickTarget == None
@@ -4971,7 +4987,8 @@ function DoKickingDamage(out FPSPawn KickTarget, float KickingRadius)
 	if(KickTarget != None)
 	{
 		// Too far away, invalidate target
-		if(VSize(KickTarget.Location - MyPawn.Location) > KickingRadius)
+		vdiff = KickTarget.Location - MyPawn.Location;
+		if((vdiff dot vdiff) > Square(KickingRadius))
 			KickTarget = None;
 	}
 }
@@ -11568,6 +11585,7 @@ state LegMotionToTarget
 	function SetupSideStep(float goright)
 	{
 		local vector destpoint, checkrot;
+		local vector vdiff;
 
 		checkrot = vector(MyPawn.Rotation);
 		// Handle this pawn
@@ -11585,7 +11603,8 @@ state LegMotionToTarget
 		// check for walls
 		AdjustPointForWalls(destpoint, MyPawn.Location);
 
-		if(VSize(destpoint - MyPawn.Location) <= 2*MyPawn.CollisionRadius)
+		vdiff = destpoint - MyPawn.Location;
+		if((vdiff dot vdiff) <= Square(2*MyPawn.CollisionRadius))
 		{
 			//log(MyPawn$" go opposite instead");
 			goright = -goright;
@@ -11884,7 +11903,7 @@ state RunToTarget extends LegMotionToTarget
 				// move him forward
 				if(personc.IsInState('OnePassMove')
 					|| (personc.IsInState('LegMotionToTarget')
-						&& VSize(otherpawn.Velocity) < MIN_VELOCITY_FOR_REAL_MOVEMENT))
+						&& (otherpawn.Velocity dot otherpawn.Velocity) < Square(MIN_VELOCITY_FOR_REAL_MOVEMENT)))
 				{
 					// Check if someone is in front of me
 					if(infrontdot >= 0)

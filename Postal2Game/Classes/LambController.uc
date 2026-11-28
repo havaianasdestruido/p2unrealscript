@@ -2630,7 +2630,7 @@ state OnePassMove
 	function DodgeThinWall()
 	{
 		// If we're stopped or in the same spot.
-		if(VSize(Pawn.Velocity) < MIN_VELOCITY_FOR_REAL_MOVEMENT)
+		if((Pawn.Velocity dot Pawn.Velocity) < Square(MIN_VELOCITY_FOR_REAL_MOVEMENT))
 		{
 			// Never allow a hang up--always exit on first hang up
 			DoLeaveState();
@@ -2737,7 +2737,7 @@ state LegMotionToTarget
 		//log("acc "$Pawn.Acceleration);
 
 		// If we're stopped or in the same spot.
-		if(VSize(Pawn.Velocity) < MIN_VELOCITY_FOR_REAL_MOVEMENT)
+		if((Pawn.Velocity dot Pawn.Velocity) < Square(MIN_VELOCITY_FOR_REAL_MOVEMENT))
 			//|| Pawn.Location == MyOldPos)
 		{
 			LegMotionCaughtCount++;
