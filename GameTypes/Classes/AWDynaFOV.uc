@@ -45,7 +45,8 @@ function Trigger( Actor Other, Pawn EventInstigator )
 		bEnabled = true;
 	}
 
-	log(self @ "Trigger() MyPC="$MyPC$" Current="$Current);
+	// Commented out: one-shot debug spam; logs cost disk I/O on the game thread
+	//log(self @ "Trigger() MyPC="$MyPC$" Current="$Current);
 }
 
 function Tick(float DeltaTime)
@@ -63,7 +64,9 @@ function Tick(float DeltaTime)
 		Current = CycleBase + (sin(((Elapsed / CycleTime) - 0.5) * (2 * 1.5707)) * CycleRange);
 
 		MyPC.SetFOV(Current);
-		log(self @ "Tick() Current="$Current);
+		// Commented out: this ran once per rendered frame while the FOV cycle
+		// was enabled, writing to the log file (disk I/O on the game thread)
+		//log(self @ "Tick() Current="$Current);
 	}
 }
 
@@ -73,7 +76,7 @@ function Timer()
 
 	Current = CycleFinal;
 	MyPC.SetFOV(Current);
-	log(self @ "Timer() Current="$Current);
+	//log(self @ "Timer() Current="$Current);
 }
 
 defaultproperties

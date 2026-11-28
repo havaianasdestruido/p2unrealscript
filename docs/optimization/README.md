@@ -8,6 +8,7 @@ pass requested in `POSTAL2_UnrealScript_Math_LUT_Optimization.md`.
 | File | Purpose |
 | --- | --- |
 | [HOTSPOT_REPORT.md](HOTSPOT_REPORT.md) | Full codebase audit: every hotspot found, its location, execution context, priority, and what was done about it |
+| [HOT_LOOPS.md](HOT_LOOPS.md) | Second pass: audit of every loop reachable from per-frame/per-think contexts (iterators, log I/O) and what was done about each |
 | [LUT.md](LUT.md) | Design, error analysis, generation and verification of the source-embedded sine lookup table (`P2EMathLUT`) |
 | [BENCHMARK.md](BENCHMARK.md) | Methodology, measured results (host-side verification), why UE2 frame-time gains are **unverified**, and exact in-game steps to measure |
 | [COMPATIBILITY.md](COMPATIBILITY.md) | UnrealScript/UE2 toolchain constraints discovered, what could and could not be changed, and why |
@@ -25,6 +26,10 @@ pass requested in `POSTAL2_UnrealScript_Math_LUT_Optimization.md`.
 | `Postal2Holidays/Classes/SkeletonBase.uc` | Same two hoists in its copy of `GetProjectileTrajectory` / `GetCoverFlushLocation` | Algo |
 | `AIPack/Classes/{Cat,Cow,Dog,Elephant}Controller.uc`, `AWPawns/Classes/{AWCow,AWCowBoss}Controller.uc`, `Postal2Game/Classes/LambController.uc` | `VSize(Pawn.Velocity) < MIN_VELOCITY_FOR_REAL_MOVEMENT` → `(Pawn.Velocity dot Pawn.Velocity) < Square(...)` (`DodgeThinWall`, runs on motion-check timers in 6 AI packages) | Algo |
 | `tools/lut/generate_luts.py` | **New.** Deterministic generator + verifier for the embedded table (stdlib-only Python 3) | Tooling |
+| `Postal2Game/Classes/MapScreen.uc` | **Hot loop:** `DrawTrailMarker` ran `AllActors` (full level scan) once *per trail marker per frame* while the map was open → cached `MapPointCache` rebuilt every 5 s; squared-distance compare (Sqrt dropped); `FindMapPointPos` cached into `mp.Pos` at rebuild | Cache |
+| `GameTypes/Classes/AWDynaFOV.uc` | **Hot loop:** `log()` once per rendered frame while a triggered FOV cycle ran (+ one-shot `Trigger`/`Timer` logs) → commented out (disk I/O on game thread) | Log I/O |
+| `AIPack/Classes/BystanderController.uc` | **Hot loop:** active `log()` on every obstacle hit during AI chases → commented out | Log I/O |
+| `docs/optimization/HOT_LOOPS.md` | **New.** Hot-loop audit: method, fixes, examined-but-not-changed table, compatibility analysis, in-game verification steps | Docs |
 | `.jules/math-lut-optimization.md` | Working note, matching the repo's existing `.jules` convention | Meta |
 
 Script-level trigonometry outside comments totals ~30 real call sites; the

@@ -4144,7 +4144,10 @@ state ShootAttackerBehindFire extends ShootAtAttacker
 				}
 				else // if not ducking and waiting, follow him immediately
 				{
-					log("this was in my way! "$HitActor$" running with this as range "$MyPawn.AttackRange.Min);
+					// Commented out: fires on every obstacle hit during chases;
+					// log writes are disk I/O on the game thread and stack up
+					// when many NPCs path around the same blockers
+					//log("this was in my way! "$HitActor$" running with this as range "$MyPawn.AttackRange.Min);
 					SetEndGoal(Attacker, MyPawn.AttackRange.Min);
 					// and reduce our attack range, so he'll try for closer next time
 					SetAttackRange(MyPawn.AttackRange.Min*0.95);
