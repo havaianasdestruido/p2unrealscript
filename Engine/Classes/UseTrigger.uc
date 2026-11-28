@@ -5,7 +5,7 @@
 class UseTrigger extends Triggers
 	hidecategories(Force,Karma,Lighting,LightColor,Shadow,Sound);
 
-#exec Texture Import File=Textures\usetrigger.bmp  Name=S_UseTrigger Mips=Off MASKED=1
+#exec Texture Import File=Textures\usetrigger.dds  Name=S_UseTrigger Mips=Off MASKED=1
 #exec Texture Import File=Textures\UseTrigger_64.tga Name=UseTrigger_64 Mips=Off Alpha=1
 
 var() localized string Message;	// Message to display in HUD when player is in range to activate this trigger.

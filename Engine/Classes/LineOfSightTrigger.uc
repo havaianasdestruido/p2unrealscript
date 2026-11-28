@@ -8,7 +8,7 @@
 class LineOfSightTrigger extends Triggers
 	native;
 
-#exec Texture Import File=Textures\lineofsighttrigger.bmp Name=S_LineOfSightTrigger Mips=Off MASKED=1
+#exec Texture Import File=Textures\lineofsighttrigger.dds Name=S_LineOfSightTrigger Mips=Off MASKED=1
 
 var() float MaxViewDist;	// maximum distance player can be from this trigger to trigger it
 var   float OldTickTime;

@@ -8,7 +8,7 @@ class SceneManager extends Info
 	placeable
 	native;
 
-#exec Texture Import File=Textures\scenemanager.bmp  Name=S_SceneManager Mips=Off MASKED=1
+#exec Texture Import File=Textures\scenemanager.dds  Name=S_SceneManager Mips=Off MASKED=1
 
 // Graphics for UI
 #exec Texture Import File=Textures\S_MatineeIP.pcx Name=S_MatineeIP Mips=Off MASKED=1

@@ -3,7 +3,7 @@
 //=============================================================================
 class ZoneTrigger extends Trigger;
 
-#exec Texture Import File=Textures\zonetrigger.bmp  Name=S_ZoneTrigger Mips=Off MASKED=1
+#exec Texture Import File=Textures\zonetrigger.dds  Name=S_ZoneTrigger Mips=Off MASKED=1
 
 //
 // Called when something touches the trigger.

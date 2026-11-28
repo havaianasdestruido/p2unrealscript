@@ -5,8 +5,8 @@ class Projector extends Actor
 	hidecategories(Force,Karma,LightColor,Lighting,Shadow,Sound);
 
 #exec Texture Import File=Textures\projector.bmp Name=Proj_Icon Mips=Off MASKED=1
-#exec Texture Import file=Textures\GRADIENT_Fade.tga Name=GRADIENT_Fade Mips=Off UCLAMPMODE=CLAMP VCLAMPMODE=CLAMP
-#exec Texture Import file=Textures\GRADIENT_Clip.tga Name=GRADIENT_Clip Mips=Off UCLAMPMODE=CLAMP VCLAMPMODE=CLAMP
+#exec Texture Import file=Textures\GRADIENT_Fade.dds Name=GRADIENT_Fade Mips=Off UCLAMPMODE=CLAMP VCLAMPMODE=CLAMP
+#exec Texture Import file=Textures\GRADIENT_Clip.dds Name=GRADIENT_Clip Mips=Off UCLAMPMODE=CLAMP VCLAMPMODE=CLAMP
 
 
 // Projector blending operation.

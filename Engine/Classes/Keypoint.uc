@@ -7,7 +7,7 @@ class Keypoint extends Actor
 	native;
 
 // Sprite.
-#exec Texture Import File=Textures\keypoint.bmp Name=S_Keypoint Mips=Off MASKED=1
+#exec Texture Import File=Textures\keypoint.dds Name=S_Keypoint Mips=Off MASKED=1
 
 defaultproperties
 {

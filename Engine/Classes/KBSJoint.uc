@@ -2,7 +2,7 @@
 // The Ball-and-Socket joint class.
 //=============================================================================
 
-#exec Texture Import File=Textures\KBSJoint.bmp Name=S_KBSJoint Mips=Off MASKED=1
+#exec Texture Import File=Textures\KBSJoint.dds Name=S_KBSJoint Mips=Off MASKED=1
 
 class KBSJoint extends KConstraint
     native

@@ -1,16 +1,16 @@
 class UWindowWin95LookAndFeel extends UWindowLookAndFeel;
 
-#exec TEXTURE IMPORT NAME=ActiveFrame FILE=Textures\ActiveFrame.bmp GROUP="Icons" MASKED=1 MIPS=OFF
-#exec TEXTURE IMPORT NAME=InactiveFrame FILE=Textures\InactiveFrame.bmp GROUP="Icons" MASKED=1 MIPS=OFF
-#exec TEXTURE IMPORT NAME=ActiveFrameS FILE=Textures\ActiveFrameS.bmp GROUP="Icons" MASKED=1 MIPS=OFF
-#exec TEXTURE IMPORT NAME=InactiveFrameS FILE=Textures\InactiveFrameS.bmp GROUP="Icons" MASKED=1 MIPS=OFF
+#exec TEXTURE IMPORT NAME=ActiveFrame FILE=Textures\ActiveFrame.dds GROUP="Icons" MASKED=1 MIPS=OFF
+#exec TEXTURE IMPORT NAME=InactiveFrame FILE=Textures\InactiveFrame.dds GROUP="Icons" MASKED=1 MIPS=OFF
+#exec TEXTURE IMPORT NAME=ActiveFrameS FILE=Textures\ActiveFrameS.dds GROUP="Icons" MASKED=1 MIPS=OFF
+#exec TEXTURE IMPORT NAME=InactiveFrameS FILE=Textures\InactiveFrameS.dds GROUP="Icons" MASKED=1 MIPS=OFF
 
-#exec TEXTURE IMPORT NAME=Misc FILE=Textures\Misc.bmp GROUP="Icons" MIPS=OFF
+#exec TEXTURE IMPORT NAME=Misc FILE=Textures\Misc.dds GROUP="Icons" MIPS=OFF
 
 #exec TEXTURE IMPORT NAME=ChkChecked FILE=Textures\ChkChecked.bmp GROUP="Icons" MASKED=1 MIPS=OFF
 #exec TEXTURE IMPORT NAME=ChkUnchecked FILE=Textures\ChkUnchecked.bmp GROUP="Icons" MASKED=1 MIPS=OFF
 #exec TEXTURE IMPORT NAME=ChkCheckedDisabled FILE=Textures\ChkCheckedDisabled.bmp GROUP="Icons" MASKED=1 MIPS=OFF
-#exec TEXTURE IMPORT NAME=ChkUncheckedDisabled FILE=Textures\ChkUncheckedDisabled.bmp GROUP="Icons" MASKED=1 MIPS=OFF
+#exec TEXTURE IMPORT NAME=ChkUncheckedDisabled FILE=Textures\ChkUncheckedDisabled.dds GROUP="Icons" MASKED=1 MIPS=OFF
 
 #exec TEXTURE IMPORT NAME=RadioSel FILE=Textures\RadioSel.bmp GROUP="Icons" MASKED=1 MIPS=OFF
 #exec TEXTURE IMPORT NAME=RadioUnSel FILE=Textures\RadioUnSel.bmp GROUP="Icons" MASKED=1 MIPS=OFF
@@ -31,7 +31,7 @@ class UWindowWin95LookAndFeel extends UWindowLookAndFeel;
 #exec TEXTURE IMPORT NAME=MenuBL FILE=Textures\MenuBL.bmp GROUP="Icons" MIPS=OFF
 #exec TEXTURE IMPORT NAME=MenuB FILE=Textures\MenuB.bmp GROUP="Icons" MIPS=OFF
 #exec TEXTURE IMPORT NAME=MenuBR FILE=Textures\MenuBR.bmp GROUP="Icons" MIPS=OFF
-#exec TEXTURE IMPORT NAME=MenuHighlight FILE=Textures\MenuHighlight.bmp GROUP="Icons" MIPS=OFF
+#exec TEXTURE IMPORT NAME=MenuHighlight FILE=Textures\MenuHighlight.dds GROUP="Icons" MIPS=OFF
 
 var() Region	SBUpUp;
 var() Region	SBUpDown;

@@ -6,7 +6,7 @@ class Trigger extends Triggers
 	hidecategories(Force,Karma,Lighting,LightColor,Shadow,Sound)
 	native;
 
-#exec Texture Import File=Textures\trigger.bmp Name=S_Trigger Mips=Off MASKED=1
+#exec Texture Import File=Textures\trigger.dds Name=S_Trigger Mips=Off MASKED=1
 
 //-----------------------------------------------------------------------------
 // Trigger variables.

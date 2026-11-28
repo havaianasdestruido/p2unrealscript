@@ -7,7 +7,7 @@ class Note extends Actor
 	native
 	hidecategories(Movement,Collision,Force,Karma,LightColor,Lighting,Shadow,Sound);
 
-#exec Texture Import File=Textures\Notes.bmp  Name=S_Note Mips=Off MASKED=1
+#exec Texture Import File=Textures\Notes.dds  Name=S_Note Mips=Off MASKED=1
 
 var() string Text;			// Note text
 var() enum ENoteDisplay

@@ -2,7 +2,7 @@
 // The Hinge joint class.
 //=============================================================================
 
-#exec Texture Import File=Textures\KHinge.bmp Name=S_KHinge Mips=Off MASKED=1
+#exec Texture Import File=Textures\KHinge.dds Name=S_KHinge Mips=Off MASKED=1
 
 
 class KHinge extends KConstraint

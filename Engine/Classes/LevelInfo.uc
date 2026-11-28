@@ -17,9 +17,9 @@ cpptext
 }
 
 // Textures.
-#exec Texture Import File=Textures\WireframeTexture.tga
+#exec Texture Import File=Textures\WireframeTexture.dds
 #exec Texture Import File=Textures\WhiteSquareTexture.pcx
-#exec Texture Import File=Textures\S_Vertex.tga Name=LargeVertex
+#exec Texture Import File=Textures\S_Vertex.dds Name=LargeVertex
 
 //-----------------------------------------------------------------------------
 // Level time.

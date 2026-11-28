@@ -8,7 +8,7 @@ class Ladder extends SmallNavigationPoint
 	placeable
 	native;
 
-#exec Texture Import File=Textures\ladder_new.bmp Name=S_Ladder Mips=Off MASKED=1 ALPHA=1
+#exec Texture Import File=Textures\ladder_new.dds Name=S_Ladder Mips=Off MASKED=1 ALPHA=1
 
 var LadderVolume MyLadder;
 var Ladder LadderList;

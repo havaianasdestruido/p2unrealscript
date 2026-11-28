@@ -5,7 +5,7 @@ class PlayerStart extends SmallNavigationPoint
 	placeable
 	native;
 
-#exec Texture Import File=Textures\playerstart.bmp Name=S_Player Mips=Off MASKED=1
+#exec Texture Import File=Textures\playerstart.dds Name=S_Player Mips=Off MASKED=1
 
 // Players on different teams are not spawned in areas with the
 // same TeamNumber unless there are more teams in the level than

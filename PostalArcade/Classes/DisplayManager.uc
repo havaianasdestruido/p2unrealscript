@@ -8,7 +8,7 @@ class DisplayManager extends Triggers
 	hidecategories(Collision,Lighting,LightColor,Karma,Force,Shadow,Sound)
     placeable;
 	
-#exec TEXTURE IMPORT NAME=DisplayManagerIcon FILE=Textures\display_manager.bmp MASKED=1
+#exec TEXTURE IMPORT NAME=DisplayManagerIcon FILE=Textures\display_manager.dds MASKED=1
 
 struct ActorStruct
 {

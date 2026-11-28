@@ -9,7 +9,7 @@ class ZoneInfo extends Info
 	native
 	placeable;
 
-#exec Texture Import File=Textures\zoneinfo.bmp Name=S_ZoneInfo Mips=Off MASKED=1
+#exec Texture Import File=Textures\zoneinfo.dds Name=S_ZoneInfo Mips=Off MASKED=1
 
 //-----------------------------------------------------------------------------
 // Zone properties.

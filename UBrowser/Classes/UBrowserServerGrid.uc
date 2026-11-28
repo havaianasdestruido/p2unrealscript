@@ -4,7 +4,7 @@
 class UBrowserServerGrid extends UBrowserGrid
 	config(user);
 
-#exec TEXTURE IMPORT NAME=Highlight FILE=Textures\Highlight.bmp GROUP="Icons" FLAGS=2 MIPS=OFF
+#exec TEXTURE IMPORT NAME=Highlight FILE=Textures\Highlight.dds GROUP="Icons" FLAGS=2 MIPS=OFF
 
 var globalconfig string JoinPassword;
 

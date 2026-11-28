@@ -5,7 +5,7 @@ class PathNode extends NavigationPoint
 	placeable
 	native;
 
-#exec Texture Import File=Textures\pathnode.bmp  Name=S_PathNode Mips=Off MASKED=1
+#exec Texture Import File=Textures\pathnode.dds  Name=S_PathNode Mips=Off MASKED=1
 
 var PathNode NextNode;		// Next path node in the linked list of nodes similar
 							// to this one. Homenodes use this to link each other

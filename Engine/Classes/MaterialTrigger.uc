@@ -1,6 +1,6 @@
 class MaterialTrigger extends Triggers;
 
-#exec Texture Import File=Textures\tmaterialtrigger.bmp Name=S_MaterialTrigger Mips=Off MASKED=1
+#exec Texture Import File=Textures\tmaterialtrigger.dds Name=S_MaterialTrigger Mips=Off MASKED=1
 
 var() array<Material> MaterialsToTrigger;
 
