@@ -1160,9 +1160,17 @@ function CalcLineInfo(float x1, float y1, float x2, float y2, out float length, 
 	dx = x2 - x1;
 	dy = y2 - y1;
 	length = Sqrt((dx * dx) + (dy * dy));
-	angle = ACos(dx / length) * RADIANS_TO_DEGREES;
-	if (dy < 0)
-		angle = 360 - angle;
+	// Guard the degenerate zero-length line (dx/0 = NaN) and clamp dx/length
+	// into [-1,1] so float rounding can never push it out of ACos' domain
+	// (NaN angles broke marker rotation on the map screen).
+	if (length > 0.0)
+	{
+		angle = ACos(FClamp(dx / length, -1.0, 1.0)) * RADIANS_TO_DEGREES;
+		if (dy < 0)
+			angle = 360 - angle;
+	}
+	else
+		angle = 0.0;
 	}
 
 ///////////////////////////////////////////////////////////////////////////////

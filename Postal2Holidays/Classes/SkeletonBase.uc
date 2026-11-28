@@ -251,6 +251,7 @@ function rotator GetProjectileTrajectory(vector ProjStart, vector ProjEnd,
     local rotator ReturnTrajectory;
 
     local float LowerLatSpeed, HigherLatSpeed;
+    local float FullDistToTarget;
     local vector LeadTargetLocation;
 
     // If we can't hit our target simply fire as far as you can
@@ -277,6 +278,10 @@ function rotator GetProjectileTrajectory(vector ProjStart, vector ProjEnd,
     // Perform lead time prediction with the default values if we choose to
     if (bLeadTarget) {
 
+        // Hoisted: identical expression was duplicated across the arc-selection
+        // branches below; both need the full 3D start->end distance once.
+        FullDistToTarget = VSize(ProjEnd - ProjStart);
+
         LowerLatSpeed = cos(float(GetTrajectoryPitch(dx, dy, ProjSpeed,
             Gravity, true)) / 16384.0) * ProjSpeed;
 
@@ -285,10 +290,10 @@ function rotator GetProjectileTrajectory(vector ProjStart, vector ProjEnd,
 
         if (bUseHigherArc)
             LeadTargetLocation = ProjEnd + TargetVelocity *
-                (VSize(ProjEnd - ProjStart) / HigherLatSpeed);
+                (FullDistToTarget / HigherLatSpeed);
         else
             LeadTargetLocation = ProjEnd + TargetVelocity *
-                (VSize(ProjEnd - ProjStart) / LowerLatSpeed);
+                (FullDistToTarget / LowerLatSpeed);
 
         // If we can't hit our lead location simply fire straight at the
         // lead target location
@@ -435,12 +440,14 @@ function vector GetCoverFlushLocation(vector ProjStart, vector TargetLocation,
 
     ShortestDist = 3.4028e38;
 
+    // Hoisted out of the i/j grid loops: rot(0,0,0) is constant, so the
+    // identity axes never change between iterations.
+    GetAxes(rot(0,0,0), X, Y, Z);
+
     for (i=0;i<GridXSize;i++)
 	{
         for (j=0;j<GridYSize;j++)
 		{
-            GetAxes(rot(0,0,0), X, Y, Z);
-
             // First calculate an offset from our player to test for viability
             TestFlushOffset.X = GridSize * i - GridSize * (GridXSize / 2);
             TestFlushOffset.Y = GridSize * j - GridSize * (GridYSize / 2);

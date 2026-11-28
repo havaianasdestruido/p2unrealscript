@@ -769,7 +769,7 @@ state WalkToTarget
 		local vector startdir, usevect;
 
 		// If we're stopped or in the same spot.
-		if(VSize(Pawn.Velocity) < MIN_VELOCITY_FOR_REAL_MOVEMENT)
+		if((Pawn.Velocity dot Pawn.Velocity) < Square(MIN_VELOCITY_FOR_REAL_MOVEMENT))
 		{
 			LegMotionCaughtCount++;
 			if(LegMotionCaughtCount > LEG_MOTION_CAUGHT_MAX)

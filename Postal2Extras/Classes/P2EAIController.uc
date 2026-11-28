@@ -686,7 +686,8 @@ function UpdateLocationInterpolation(float DeltaTime) {
     }
 
     InterpLoc = InterpLocStart + ((InterpLocEnd - InterpLocStart) * InterpPct);
-    InterpLoc.Z += sin(InterpPct * Pi) * InterpLocHeight;
+    // FastSin: max abs error ~= 7.6e-5; arc-height contribution only (LUT.md).
+    InterpLoc.Z += class'P2EMathLUT'.static.FastSin(InterpPct * Pi) * InterpLocHeight;
 
     Pawn.SetLocation(InterpLoc);
 

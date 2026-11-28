@@ -221,7 +221,7 @@ state WalkToTarget
 
 		//log("dodge "$VSize(Pawn.Velocity));
 		// If we're stopped or in the same spot.
-		if(VSize(Pawn.Velocity) < MIN_VELOCITY_FOR_REAL_MOVEMENT)
+		if((Pawn.Velocity dot Pawn.Velocity) < Square(MIN_VELOCITY_FOR_REAL_MOVEMENT))
 		{
 			LegMotionCaughtCount++;
 			if(LegMotionCaughtCount > LEG_MOTION_CAUGHT_MAX)
@@ -354,7 +354,7 @@ state ChargeAtTarget extends RunToTarget
 
 		//log("dodge "$VSize(Pawn.Velocity));
 		// If we're stopped or in the same spot.
-		if(VSize(Pawn.Velocity) < MIN_VELOCITY_FOR_REAL_MOVEMENT)
+		if((Pawn.Velocity dot Pawn.Velocity) < Square(MIN_VELOCITY_FOR_REAL_MOVEMENT))
 		{
 			LegMotionCaughtCount++;
 			if(LegMotionCaughtCount > LEG_MOTION_CAUGHT_MAX)
